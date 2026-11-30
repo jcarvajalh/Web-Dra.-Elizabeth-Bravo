@@ -1,37 +1,6 @@
-/* Odontics — demo conceptual · interacciones */
+/* Dra. Elizabeth Bravo — demo conceptual · interacciones */
 (function () {
-  const root = document.documentElement;
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  };
-
-  /* ---------- Idioma ES / EN ---------- */
-  const titles = {
-    es: 'Diseño de sonrisa y carillas cerámicas en Sabaneta | Odontics',
-    en: 'Ceramic Veneers in Medellín, Colombia | Odontics Dental Clinic'
-  };
-  function setLang(lang) {
-    root.lang = lang;
-    root.dataset.lang = lang;
-    const bt = document.body.dataset[lang === 'es' ? 'titleEs' : 'titleEn'];
-    document.title = bt || titles[lang];
-    document.querySelectorAll('[data-set-lang]').forEach(b =>
-      b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
-    store.set('odontics-lang', lang);
-  }
-  const urlLang = new URLSearchParams(location.search).get('lang');
-  setLang(urlLang === 'en' || urlLang === 'es' ? urlLang : (store.get('odontics-lang') || 'es'));
-  document.querySelectorAll('[data-set-lang]').forEach(b =>
-    b.addEventListener('click', () => setLang(b.dataset.setLang)));
-
-  /* ---------- Marcas de contenido de ejemplo ---------- */
-  const phBtn = document.querySelector('[data-ph-toggle]');
-  phBtn && phBtn.addEventListener('click', () => {
-    const hidden = document.body.classList.toggle('hide-ph');
-    phBtn.setAttribute('aria-pressed', String(!hidden));
-    phBtn.textContent = hidden ? 'Mostrar marcas' : 'Ocultar marcas';
-  });
+  const WA = '573000000000'; // número de WhatsApp por confirmar
 
   /* ---------- Navegación: tono claro/oscuro según sección ---------- */
   const nav = document.querySelector('[data-nav]');
@@ -124,7 +93,6 @@
       if (!drag) return;
       const v = performance.now() - drag.t < 80 ? drag.v : 0; drag = null;
       if (!dragged) return;
-      // pequeña inercia y luego vuelve a encajar en la tarjeta más cercana
       track.scrollBy({ left: -v * 220, behavior: 'smooth' });
       setTimeout(() => track.classList.remove('is-dragging'), 380);
     };
@@ -135,54 +103,51 @@
     update();
   }
 
-  /* ---------- Reseñas de Google (contenido de ejemplo) ---------- */
+  /* ---------- Reseñas (contenido de ejemplo) ---------- */
   const mq = document.querySelector('[data-marquee-track]');
   if (mq) {
-    const A = '../assets/avatars/';
     const G = '<svg class="rcard__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-    const b = (es, en) => `<span data-l="es">${es}</span><span data-l="en">${en}</span>`;
     const R = [
-      { n: 'Valentina Restrepo', a: 'w44.jpg', s: 5, d: b('hace 2 semanas', '2 weeks ago'), m: b('Local Guide · 18 reseñas', 'Local Guide · 18 reviews'), v: 'quote',
-        t: 'Me hice carillas cerámicas con la Dra. Elizeth y el resultado es justo lo que buscaba: natural, nada de dientes “de comercial”. Me mostraron el diseño antes de empezar.' },
-      { n: 'Andrés Gómez', a: 'm32.jpg', s: 5, d: b('hace 1 mes', '1 month ago'), m: b('6 reseñas', '6 reviews'), v: 'fit',
+      { n: 'Valentina R.', s: 5, d: 'hace 2 semanas', m: 'Local Guide · 18 reseñas', v: 'quote',
+        t: 'Me hice carillas con la Dra. Elizabeth y el resultado es justo lo que buscaba: natural, nada de dientes “de comercial”. Me mostraron el diseño antes de empezar.' },
+      { n: 'Andrés G.', s: 5, d: 'hace 1 mes', m: '6 reseñas',
         t: 'Excelente atención desde la valoración. Puntuales y muy claros con los costos.' },
-      { n: 'Sarah Mitchell', a: 'w68.jpg', s: 5, d: b('hace 3 semanas', '3 weeks ago'), m: 'Houston, TX · 4 reviews',
-        t: 'Flew in from Houston for veneers. Everything was done in 6 days — my smile looks like me, just better.' },
-      { n: 'Camila Ospina', a: 'w21.jpg', s: 5, d: b('hace 5 días', '5 days ago'), m: b('Local Guide · 41 reseñas', 'Local Guide · 41 reviews'), v: 'photo', p: '../assets/sonrisa.jpg', pl: b('Foto de la reseña', 'Review photo'),
+      { n: 'Sofía M.', s: 5, d: 'hace 3 semanas', m: '4 reseñas', v: 'photo', p: '../assets/paciente-1.jpg', pl: 'Foto de la paciente',
         t: 'Mi diseño de sonrisa quedó hermoso. ¡Gracias a todo el equipo! 🤍' },
-      { n: 'Juliana Pérez', a: 'w33.jpg', s: 5, d: b('hace 2 meses', '2 months ago'), m: b('3 reseñas', '3 reviews'), v: 'fit',
-        t: 'Llevo mi ortodoncia aquí y las cuotas son súper accesibles. ¡Recomendados!' },
-      { n: 'Mateus Oliveira', a: 'm46.jpg', s: 5, d: b('hace 1 mes', '1 month ago'), m: 'São Paulo · 9 avaliações', v: 'accent',
-        t: 'Vim do Brasil só para o tratamento e valeu cada centavo. Equipe muito atenciosa!' },
-      { n: 'Daniel Carter', a: 'm75.jpg', s: 5, d: b('hace 2 semanas', '2 weeks ago'), m: 'Miami, FL · Local Guide', v: 'quote dark',
-        t: 'Honestly the best dental experience I’ve had anywhere. Bilingual coordinator on WhatsApp the whole time and a written warranty.' },
-      { n: 'Luisa F. Arango', a: 'w57.jpg', s: 5, d: b('hace 3 meses', '3 months ago'), m: b('12 reseñas', '12 reviews'),
+      { n: 'Camilo O.', s: 5, d: 'hace 5 días', m: 'Local Guide · 41 reseñas', v: 'photo', p: '../assets/paciente-2.jpg', pl: 'Foto del paciente',
+        t: 'Llegué con mucho miedo y salí feliz. Se nota la experiencia.' },
+      { n: 'Juliana P.', s: 5, d: 'hace 2 meses', m: '3 reseñas',
+        t: 'Me rehabilitaron toda la boca con implantes. Volví a comer y a sonreír sin pena.' },
+      { n: 'Marcela T.', s: 5, d: 'hace 1 mes', m: '9 reseñas', v: 'accent',
+        t: 'Las instalaciones son preciosas y el trato es súper cálido. Te explican cada paso.' },
+      { n: 'Daniel C.', s: 5, d: 'hace 2 semanas', m: 'Local Guide', v: 'quote dark',
+        t: 'Honestamente la mejor experiencia odontológica que he tenido. Profesionales, detallistas y con un resultado que se ve completamente natural.' },
+      { n: 'Luisa F. A.', s: 5, d: 'hace 3 meses', m: '12 reseñas',
         t: 'Me daba miedo la sensibilidad, pero fueron súper cuidadosos. Quedé varios tonos más blanca.' },
-      { n: 'Santiago Vélez', a: 'm11.jpg', s: 4, d: b('hace 1 mes', '1 month ago'), m: b('2 reseñas', '2 reviews'), v: 'fit',
-        t: 'Muy buen trabajo con mi endodoncia, cero dolor. Solo esperé un poco en recepción.' },
-      { n: 'Emily Rodríguez', a: 'w90.jpg', s: 5, d: b('hace 1 semana', '1 week ago'), m: 'Toronto · 7 reviews', v: 'photo', p: '../assets/carillas.jpg', pl: b('Foto de la reseña', 'Review photo'),
-        t: 'Ceramic veneers done in Sabaneta. Couldn’t be happier!' },
-      { n: 'Carlos Mejía', a: 'm52.jpg', s: 5, d: b('hace 4 meses', '4 months ago'), m: b('Local Guide · 27 reseñas', 'Local Guide · 27 reviews'), v: 'fit',
-        t: 'La sede es muy bonita y queda cerquita de El Poblado. 10/10.' },
-      { n: 'Natalia Zuluaga', a: 'w12.jpg', s: 5, d: b('hace 3 semanas', '3 weeks ago'), m: b('8 reseñas', '8 reviews'),
-        t: 'Me hice microdiseño y quedó súper natural. Pequeños cambios, gran diferencia.' }
+      { n: 'Laura V.', s: 5, d: 'hace 1 semana', m: '7 reseñas', v: 'photo', p: '../assets/paciente-3.jpg', pl: 'Foto de la paciente',
+        t: 'Pequeños cambios, gran diferencia. ¡Me encanta mi sonrisa!' },
+      { n: 'Santiago V.', s: 4, d: 'hace 1 mes', m: '2 reseñas',
+        t: 'Muy buen trabajo con mis coronas, cero dolor. Solo esperé un poco en recepción.' },
+      { n: 'Natalia Z.', s: 5, d: 'hace 3 semanas', m: '8 reseñas', v: 'photo', p: '../assets/paciente-4.jpg', pl: 'Foto de la paciente',
+        t: 'Carillas súper naturales. Todo el mundo me pregunta qué me hice.' },
+      { n: 'Felipe R.', s: 5, d: 'hace 4 meses', m: 'Local Guide · 27 reseñas', v: 'photo', p: '../assets/sonrisa-4.jpg', pl: 'Foto del paciente',
+        t: 'Atención impecable de principio a fin. 10/10.' }
     ];
-    // Columnas de distinto ancho; algunas con una tarjeta alta, otras con dos apiladas
-    const cols = [['l', 0], ['s', 1, 4], ['m', 3], ['m', 2, 8], ['l', 6], ['s', 10, 11], ['m', 9], ['m', 5, 7]];
+    const cols = [['l', 0], ['s', 1, 4], ['m', 2], ['m', 3, 9], ['l', 6], ['s', 5, 7], ['m', 8], ['m', 10], ['m', 11]];
+    const initials = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
     const card = r => {
       const v = (r.v || '').split(' ').filter(Boolean).map(x => 'rcard--' + x).join(' ');
       const stars = '★'.repeat(r.s) + (r.s < 5 ? `<span class="off">${'★'.repeat(5 - r.s)}</span>` : '');
       return `<article class="rcard ${v}">
-        <header class="rcard__head"><img class="rcard__av" src="${A + r.a}" alt="" loading="lazy" width="42" height="42">
+        <header class="rcard__head"><span class="rcard__av" aria-hidden="true">${initials(r.n)}</span>
           <span class="rcard__who"><b class="rcard__name">${r.n}</b><span class="rcard__meta">${r.m}</span></span>${G}</header>
-        <div class="rcard__rate"><span class="stars" aria-label="${r.s} / 5">${stars}</span><span>${r.d}</span><span class="rcard__ok">${b('Verificada', 'Verified')}</span></div>
+        <div class="rcard__rate"><span class="stars" aria-label="${r.s} / 5">${stars}</span><span>${r.d}</span></div>
         ${r.p ? `<figure class="rcard__photo"><img src="${r.p}" alt="" loading="lazy"><span>${r.pl}</span></figure>` : ''}
         <p class="rcard__text">${r.t}</p>
       </article>`;
     };
     const group = cols.map(([w, ...ids]) => `<div class="rcol rcol--${w}">${ids.map(i => card(R[i])).join('')}</div>`).join('');
     mq.innerHTML = `<div class="marquee__group">${group}</div><div class="marquee__group" aria-hidden="true">${group}</div>`;
-    mq.querySelectorAll('[aria-hidden="true"] a, [aria-hidden="true"] button').forEach(el => el.tabIndex = -1);
 
     // Movimiento continuo + arrastre libre con inercia
     const host = mq.parentElement;
@@ -229,95 +194,56 @@
   /* ---------- Antes / después ---------- */
   const ba = document.querySelector('[data-ba]');
   if (ba) {
-  const range = ba.querySelector('.ba__range');
-  const setPos = v => ba.style.setProperty('--pos', v + '%');
-  range.addEventListener('input', () => setPos(range.value));
+    const range = ba.querySelector('.ba__range');
+    const setPos = v => ba.style.setProperty('--pos', v + '%');
+    range.addEventListener('input', () => setPos(range.value));
 
-  const cases = [
-    { before: '../assets/caso1-antes.jpg', after: '../assets/caso1-despues.jpg', ratio: '1200 / 566',
-      t: ['Carillas cerámicas', 'Ceramic veneers'], p: '10', d: ['2 semanas', '2 weeks'],
-      o: ['Color uniforme y proporción', 'Even colour and proportion'] },
-    { before: '../assets/caso2-antes.jpg', after: '../assets/caso2-despues.jpg', ratio: '1360 / 760',
-      t: ['Diseño de sonrisa', 'Smile design'], p: '8', d: ['10 días', '10 days'],
-      o: ['Sonrisa más amplia y luminosa', 'Wider, brighter smile'] }
-  ];
-  const bil = (es, en) => `<span data-l="es">${es}</span><span data-l="en">${en}</span>`;
-  document.querySelectorAll('[data-case]').forEach(tab => tab.addEventListener('click', () => {
-    const c = cases[+tab.dataset.case];
-    document.querySelectorAll('[data-case]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-    ba.classList.remove('is-swapping'); void ba.offsetWidth; ba.classList.add('is-swapping');
-    ba.querySelector('[data-before]').src = c.before;
-    ba.querySelector('[data-after]').src = c.after;
-    if (matchMedia('(min-width: 601px)').matches) ba.style.aspectRatio = c.ratio;
-    range.value = 50; setPos(50);
-    const f = n => document.querySelector(`[data-case-field="${n}"]`);
-    f('t').innerHTML = bil(...c.t); f('p').textContent = c.p;
-    f('d').innerHTML = bil(...c.d); f('o').innerHTML = bil(...c.o);
-  }));
-  // Pequeña invitación a interactuar cuando el slider entra en pantalla
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const hint = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; hint.disconnect();
-      let t0; const dur = 1600;
-      const step = ts => {
-        t0 = t0 || ts; const k = Math.min((ts - t0) / dur, 1);
-        const v = 50 + Math.sin(k * Math.PI * 2) * 22; setPos(v); range.value = v;
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, { threshold: .6 });
-    hint.observe(ba);
+    const cases = [
+      { before: '../assets/caso1-antes.jpg', after: '../assets/caso1-despues.jpg', ratio: '1200 / 657',
+        t: 'Carillas cerámicas', p: '8', d: '3 semanas', o: 'Color uniforme y proporción' },
+      { before: '../assets/caso2-antes.jpg', after: '../assets/caso2-despues.jpg', ratio: '1200 / 390',
+        t: 'Rehabilitación oral', p: '20', d: '2 meses', o: 'Función, color y forma' }
+    ];
+    document.querySelectorAll('[data-case]').forEach(tab => tab.addEventListener('click', () => {
+      const c = cases[+tab.dataset.case];
+      document.querySelectorAll('[data-case]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+      ba.classList.remove('is-swapping'); void ba.offsetWidth; ba.classList.add('is-swapping');
+      ba.querySelector('[data-before]').src = c.before;
+      ba.querySelector('[data-after]').src = c.after;
+      ba.style.aspectRatio = c.ratio;
+      range.value = 50; setPos(50);
+      const f = n => document.querySelector(`[data-case-field="${n}"]`);
+      f('t').textContent = c.t; f('p').textContent = c.p; f('d').textContent = c.d; f('o').textContent = c.o;
+    }));
+    // Pequeña invitación a interactuar cuando el slider entra en pantalla
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const hint = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return; hint.disconnect();
+        let t0; const dur = 1600;
+        const step = ts => {
+          t0 = t0 || ts; const k = Math.min((ts - t0) / dur, 1);
+          const v = 50 + Math.sin(k * Math.PI * 2) * 22; setPos(v); range.value = v;
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, { threshold: .6 });
+      hint.observe(ba);
+    }
   }
 
-  }
-
-  /* ---------- Agenda inteligente → WhatsApp ---------- */
+  /* ---------- Agenda → WhatsApp ---------- */
   const form = document.querySelector('[data-form]');
   if (form) {
-  const F = form.elements;
-  const intlField = form.querySelector('[data-intl-only]');
-  const syncOrigin = () => {
-    const intl = F.origin.value === 'intl';
-    intlField.hidden = !intl;
-  };
-  form.querySelectorAll('input[name="origin"]').forEach(r => r.addEventListener('change', syncOrigin));
-  syncOrigin();
-
-  // Las rutas del hero preseleccionan el flujo
-  document.querySelectorAll('[data-route]').forEach(a => a.addEventListener('click', () => {
-    const intl = a.dataset.route === 'intl';
-    form.querySelector(`input[name="origin"][value="${intl ? 'intl' : 'local'}"]`).checked = true;
-    form.querySelector(`input[name="service"][value="${intl ? 'turismo' : 'valoracion'}"]`).checked = true;
-    syncOrigin();
-  }));
-  form.querySelectorAll('input[name="service"]').forEach(r => r.addEventListener('change', () => {
-    if (r.checked && r.value === 'turismo') {
-      form.querySelector('input[name="origin"][value="intl"]').checked = true; syncOrigin();
-    }
-  }));
-
-  const labels = {
-    valoracion: ['una valoración', 'an assessment'],
-    carillas: ['carillas / diseño de sonrisa', 'veneers / smile design'],
-    ortodoncia: ['ortodoncia', 'orthodontics'],
-    turismo: ['turismo dental', 'dental tourism'],
-    otro: ['otro tratamiento', 'another treatment']
-  };
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const name = F.fullname.value.trim();
-    if (!name) { F.fullname.classList.add('is-error'); F.fullname.focus(); return; }
-    F.fullname.classList.remove('is-error');
-    const en = root.dataset.lang === 'en' ? 1 : 0;
-    const svc = labels[F.service.value][en];
-    const intl = F.origin.value === 'intl';
-    const country = F.country.value.trim();
-    const when = F.when.value.trim();
-    const msg = en
-      ? `Hi Odontics! I'm ${name}${intl && country ? ` from ${country}` : ''}. I'm interested in ${svc}.${when ? ` Best time for me: ${when}.` : ''}`
-      : `¡Hola, Odontics! Soy ${name}${intl && country ? ` y escribo desde ${country}` : ''}. Me interesa ${svc}.${when ? ` Me queda bien: ${when}.` : ''}`;
-    window.open('https://wa.me/573007668469?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-  });
-  F.fullname.addEventListener('input', () => F.fullname.classList.remove('is-error'));
+    const F = form.elements;
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = F.fullname.value.trim();
+      if (!name) { F.fullname.classList.add('is-error'); F.fullname.focus(); return; }
+      F.fullname.classList.remove('is-error');
+      const when = F.when.value.trim();
+      const msg = `¡Hola! Soy ${name}. Me interesa ${F.service.value}.${when ? ` Me queda bien: ${when}.` : ''}`;
+      window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+    F.fullname.addEventListener('input', () => F.fullname.classList.remove('is-error'));
   }
 })();
