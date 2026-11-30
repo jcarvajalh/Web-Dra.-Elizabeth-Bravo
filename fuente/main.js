@@ -1,6 +1,6 @@
 /* Dra. Elizabeth Bravo — demo conceptual · interacciones */
 (function () {
-  const WA = '573000000000'; // número de WhatsApp por confirmar
+  const WA = '573155938168'; // WhatsApp de la clínica
 
   /* ---------- Navegación: tono claro/oscuro según sección ---------- */
   const nav = document.querySelector('[data-nav]');
