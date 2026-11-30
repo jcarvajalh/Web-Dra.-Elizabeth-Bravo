@@ -448,19 +448,22 @@ h3 { font-family: var(--display); font-size: 1.25rem; font-weight: 600; line-hei
 /* =========================================================
    Agenda
    ========================================================= */
-.book { padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); }
-.book > * { max-width: 640px; }
-.book__intro { justify-self: end; display: grid; gap: 1.1rem; align-content: start; }
-.book__intro > p { color: var(--ink-2); }
-.book__photo { margin: .5rem 0 0; position: relative; }
-.book__photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; border-radius: 20px; }
+.book { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter); box-sizing: content-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; }
+.book__intro { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; margin-bottom: clamp(.5rem, 2vw, 1.5rem); }
+.book__intro .eyebrow { margin-bottom: .75rem; }
+.book__intro > p { color: var(--ink-2); max-width: 46ch; justify-self: end; }
+/* La foto acompaña la altura del formulario */
+.book__photo { margin: 0; position: relative; min-height: 360px; }
+.book__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 20px; }
 .book__photo figcaption { position: absolute; left: 1rem; bottom: 1rem; font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: .4rem .8rem; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--ink); }
-.book__facts { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; }
-.book__facts li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line); font-size: .92rem; }
-.book__facts li > span:first-child { color: var(--ink-2); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding-top: .2rem; }
+/* Datos de contacto: una sola fila bajo la foto y el formulario */
+.book__facts { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 20px; background: var(--bg-subtle); }
+.book__facts li { display: grid; gap: .35rem; align-content: start; padding: 1.25rem 1.5rem; font-size: .92rem; line-height: 1.5; }
+.book__facts li + li { border-left: 1px solid var(--line); }
+.book__facts li > span:first-child { color: var(--accent-ink); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .book__facts a { font-weight: 600; text-decoration: none; }
 
-.form { background: var(--bg-surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: var(--shadow-card); display: grid; gap: 1.6rem; align-self: start; }
+.form { background: var(--bg-surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: var(--shadow-card); display: grid; gap: 1.6rem; align-content: space-between; }
 .form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .form legend { display: flex; align-items: center; gap: .65rem; font-weight: 600; margin-bottom: .85rem; padding: 0; }
 .form__n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--bg-obsidian); font-size: .75rem; font-family: var(--sans); }
@@ -680,8 +683,10 @@ h3 { font-family: var(--display); font-size: 1.25rem; font-weight: 600; line-hei
   .feature { grid-template-columns: 1fr; }
   .feature__media { min-height: 340px; }
   .book { grid-template-columns: 1fr; }
-  .book__intro { justify-self: start; }
-  .book > * { max-width: none; }
+  .book__intro { grid-template-columns: 1fr; }
+  .book__intro > p { justify-self: start; }
+  .book__facts { grid-template-columns: 1fr; }
+  .book__facts li + li { border-left: 0; border-top: 1px solid var(--line); }
   .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; }
   .gallery figure:first-child { grid-column: span 2; grid-row: auto; height: 420px; }
   .t-hero { grid-template-columns: 1fr; padding-top: 112px; min-height: 0; }
@@ -730,7 +735,6 @@ h3 { font-family: var(--display); font-size: 1.25rem; font-weight: 600; line-hei
   .creds li + li { padding-left: .6rem; }
   .creds b { font-size: 1.4rem; }
   .form__row { grid-template-columns: 1fr; }
-  .book__facts li { grid-template-columns: 1fr; gap: .15rem; }
   .gallery { grid-template-columns: 1fr; grid-auto-rows: 240px; }
   .gallery figure:first-child { grid-column: auto; height: 460px; }
   .t-hero { margin: 8px 8px 0; border-radius: 22px; }
